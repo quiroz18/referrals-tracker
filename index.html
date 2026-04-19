@@ -1,36 +1,152 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Referral Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link href="style.css" rel="stylesheet" />
 </head>
 <body>
-  <div class="container">
-    <h2>Referral Tracker</h2>
-    <label for="savedNames">Load Saved Referral:</label>
-    <select id="savedNames"></select>
+  <div class="app">
+    <header class="header">
+      <div class="header__brand">
+        <div class="header__icon-wrap">
+          <svg class="header__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+            <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+          </svg>
+        </div>
+        <div>
+          <h1 class="header__title">Referral Tracker</h1>
+          <p class="header__subtitle">Manage your professional referrals</p>
+        </div>
+      </div>
+      <div class="header__stats" id="header-stats"></div>
+    </header>
 
-    <label for="name">Name:</label>
-    <input type="text" id="name" placeholder="Candidate's Name" />
+    <main class="main">
+      <section class="form-panel card">
+        <div class="card__header">
+          <div class="card__title-row">
+            <svg class="card__title-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+            <h2 class="card__title">Referral Details</h2>
+          </div>
+          <button class="btn btn-ghost btn-sm" onclick="clearFields()" aria-label="Clear form">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+            Clear
+          </button>
+        </div>
 
-    <label for="date">Referral Date:</label>
-    <input type="date" id="date" />
+        <div class="form-body">
+          <div class="form-field">
+            <label class="form-label" for="savedNames">Load Saved Referral</label>
+            <div class="select-wrap">
+              <select class="form-control" id="savedNames" onchange="loadReferral()">
+                <option value="">— Select a candidate —</option>
+              </select>
+              <svg class="select-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </div>
+          </div>
 
-    <label for="position">Position:</label>
-    <input type="text" id="position" placeholder="e.g., Software Engineer" />
+          <div class="form-row">
+            <div class="form-field">
+              <label class="form-label" for="name">
+                Candidate Name <span class="form-required" aria-label="required">*</span>
+              </label>
+              <input class="form-control" type="text" id="name" placeholder="Full name" autocomplete="off" />
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="date">
+                Referral Date <span class="form-required" aria-label="required">*</span>
+              </label>
+              <input class="form-control" type="date" id="date" />
+            </div>
+          </div>
 
-    <label for="status">Status:</label>
-    <input type="text" id="status" placeholder="e.g., Application Review" />
+          <div class="form-field">
+            <label class="form-label" for="position">
+              Position <span class="form-required" aria-label="required">*</span>
+            </label>
+            <input class="form-control" type="text" id="position" placeholder="e.g., Software Engineer" autocomplete="off" />
+          </div>
 
-    <button class="save-btn" onclick="saveReferral()">Save</button>
-    <button class="update-btn" onclick="updateStatus()">Update Status</button>
-    <button class="delete-btn" onclick="deleteReferral()">Delete</button>
+          <div class="form-field">
+            <label class="form-label" for="status">
+              Status <span class="form-required" aria-label="required">*</span>
+            </label>
+            <input class="form-control" type="text" id="status" placeholder="e.g., Application Review" list="status-options" autocomplete="off" />
+            <datalist id="status-options">
+              <option value="Applied">
+              <option value="Application Review">
+              <option value="Phone Screen">
+              <option value="Technical Interview">
+              <option value="Final Round">
+              <option value="Offer Extended">
+              <option value="Hired">
+              <option value="Rejected">
+            </datalist>
+          </div>
 
-    <div id="result" class="result" style="display: none;"></div>
+          <div class="btn-group">
+            <button class="btn btn-primary" onclick="saveReferral()">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
+                <polyline points="17 21 17 13 7 13 7 21"></polyline>
+                <polyline points="7 3 7 8 15 8"></polyline>
+              </svg>
+              Save
+            </button>
+            <button class="btn btn-warning" onclick="updateStatus()">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="23 4 23 10 17 10"></polyline>
+                <polyline points="1 20 1 14 7 14"></polyline>
+                <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+              </svg>
+              Update
+            </button>
+            <button class="btn btn-danger" onclick="deleteReferral()">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="3 6 5 6 21 6"></polyline>
+                <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"></path>
+              </svg>
+              Delete
+            </button>
+          </div>
+
+          <div id="result" class="result-card" style="display: none;"></div>
+        </div>
+      </section>
+
+      <section class="list-panel">
+        <div class="list-panel__header">
+          <h2 class="list-panel__title">All Referrals</h2>
+          <span class="count-badge" id="referral-count">0</span>
+        </div>
+        <div id="referrals-list" class="referrals-list"></div>
+        <div id="empty-state" class="empty-state">
+          <svg class="empty-state__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="22 12 16 12 14 15 10 15 8 12 2 12"></polyline>
+            <path d="M5.45 5.11L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"></path>
+          </svg>
+          <p class="empty-state__title">No referrals yet</p>
+          <p class="empty-state__text">Fill in the form and click <strong>Save</strong> to add your first referral</p>
+        </div>
+      </section>
+    </main>
   </div>
+
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
   <script src="script.js"></script>
 </body>
 </html>
